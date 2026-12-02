@@ -137,6 +137,9 @@ export default function ProductView({
       if (v && f.type !== 'names') pre[f.key] = v.slice(0, 40);
     }
     if (Object.keys(pre).length) setValues((cur) => ({ ...cur, ...pre }));
+    // Ads link with ?color=maroon so she lands on the shirt she saw in the ad (tee only).
+    const c = q.get('color');
+    if (c && GARMENTS.tee.colors.some((x) => x.key === c) && isAvailable('tee', c, undefined, locale)) setColor(c);
     setDates({ window: deliveryWindow(locale), holiday: holidayDeadline(locale) });
   }, [slug, template.fields, locale]);
 
