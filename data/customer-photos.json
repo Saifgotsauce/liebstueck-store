@@ -1,0 +1,41 @@
+{
+  "_readme": "Real customers wearing their Seasoned shirts, shown in the slow-scrolling strip on product pages and /reviews. Only photos customers sent us. To add one: put the photo (jpg or png) in public/customer-photos/, add a line here, run `npm run images` and commit the photo, its -480/-800 .webp copies and data/image-variants.json. Fields: file (name in public/customer-photos), design (shirt slug, links the card to that shirt), alt (what's in the photo, in plain words), focus (optional, which part of a tall photo stays in view: 'top', 'center' or 'bottom', default 'center'). The list order is the scroll order.",
+  "photos": [
+    {
+      "file": "spoiling-is-my-cardio-tee.jpg",
+      "design": "spoiling-is-my-cardio",
+      "alt": "Smiling woman in glasses pointing at her black Spoiling My Grandkids Is My Cardio tee"
+    },
+    {
+      "file": "good-grandmas-bad-words-friends.jpg",
+      "design": "good-grandmas-bad-words",
+      "alt": "Two friends laughing in a living room, one in a maroon Good Grandmas Say Bad Words tee"
+    },
+    {
+      "file": "retired-from-parenting-hoodie-kitchen.jpg",
+      "design": "retired-from-parenting",
+      "alt": "Woman in her kitchen holding a wooden spoon, wearing a grey Retired from Parenting, Promoted to Grandma hoodie"
+    },
+    {
+      "file": "snack-dealer-car.jpg",
+      "design": "snack-dealer",
+      "alt": "Woman smiling in her car in a navy Grandma Snack Dealer tee"
+    },
+    {
+      "file": "fine-wine-cheap-tequila-friends.jpg",
+      "design": "fine-wine-cheap-tequila",
+      "alt": "Two friends laughing at a party table in front of snacks and wine, one in a maroon Aging Like Fine Wine tee",
+      "focus": "bottom"
+    },
+    {
+      "file": "spoiling-is-my-cardio-hoodie-mirror.jpg",
+      "design": "spoiling-is-my-cardio",
+      "alt": "Woman taking a mirror selfie in a black Spoiling My Grandkids Is My Cardio hoodie"
+    },
+    {
+      "file": "retired-from-parenting-tee-mirror.jpg",
+      "design": "retired-from-parenting",
+      "alt": "Woman smiling in a bathroom mirror selfie in a grey Retired from Parenting, Promoted to Grandma tee"
+    }
+  ]
+}

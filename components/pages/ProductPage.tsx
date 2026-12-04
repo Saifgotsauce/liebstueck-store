@@ -10,6 +10,7 @@ import { productPath, type Locale } from '@/lib/locale';
 import { MESSAGES } from '@/lib/messages';
 import Reviews from '@/components/Reviews';
 import { allReviews, summarize } from '@/lib/server/reviews';
+import { customerPhotos } from '@/lib/customer-photos';
 
 /** A design only exists in its own store: German designs 404 on the US site and vice versa. */
 function find(slug: string, locale: Locale) {
@@ -88,7 +89,7 @@ export default async function ProductPage({ slug, locale }: { slug: string; loca
         slug={slug}
         rating={rating}
         topReview={topReview}
-        reviewsSlot={locale === 'en' ? <Reviews design={slug} designTitle={d.title} initial={reviews} rating={rating} storeWide={storeWide} /> : null}
+        reviewsSlot={locale === 'en' ? <Reviews design={slug} designTitle={d.title} initial={reviews} rating={rating} storeWide={storeWide} photos={customerPhotos()} /> : null}
       />
       {locale === 'en' ? null : (
         reviews.length > 0 && rating && (
