@@ -1,13 +1,17 @@
 import variants from '@/data/image-variants.json';
 import type { GarmentKey } from './catalog';
+import { photoBase } from './design-bases';
+import type { MockupColor } from './mockups';
 
 // Product photos: model photos (made in ChatGPT from the reference sheets in out/chatgpt/) and
 // realistic mockups (flat lays, lifestyle shots). File: public/photos/<slug>-<n>.jpg, 1200×1200.
 // Only add a photo after checking the print matches the real design.
 //
 // Each photo shows one garment in one colour. The product page only shows the photos that match
-// what she has picked; for any other colour (or a personalised shirt with her own text) it shows
-// the live preview instead, which is drawn in every colour. Within a garment + colour, the first
+// what she has picked; for any other colour it shows the live preview instead, which is drawn in
+// every colour. Photos of a personalised design need a blank copy in lib/design-bases.ts
+// (PHOTO_BASES): the page then draws her own text on the photo as she types. Without one, the
+// photo drops out of the lead as soon as she changes the text. Within a garment + colour, the first
 // photo leads (and is the shop card); the second one fades in on hover on computers and is the next
 // slide on phones.
 export const MODEL_PHOTOS: Record<string, number> = {
@@ -26,6 +30,8 @@ export const MODEL_PHOTOS: Record<string, number> = {
   'good-grandmas-bad-words': 7,
   // 1 lifestyle in maroon (main), 2 maroon flat lay (hover), 3 black flat lay, 4 navy flat lay
   'the-grandma-they-warned-you-about': 4,
+  // 1 heather tee flat lay (main), 2 heather hoodie
+  'retired-from-parenting': 2,
 };
 
 /** Photos that aren't the design's default colour on a tee. Index = photo number − 1. */
@@ -37,9 +43,18 @@ const PHOTO_OF: Record<string, Record<number, { garment?: GarmentKey; color?: st
     6: { color: 'maroon' },
   },
   'the-grandma-they-warned-you-about': { 2: { color: 'black' }, 3: { color: 'navy' } },
+  'retired-from-parenting': { 1: { garment: 'hoodie' } },
 };
 
-export type ModelPhoto = { src: string; title: string; srcSet?: string; garment?: GarmentKey; color?: string };
+export type ModelPhoto = {
+  src: string;
+  title: string;
+  srcSet?: string;
+  garment?: GarmentKey;
+  color?: string;
+  /** Blank copy of this photo: draw her text on it instead of showing the file. */
+  live?: MockupColor;
+};
 
 // Small WebP copies made by scripts/optimize-images.ts (480, 800 and 1200px wide).
 const sizes = (variants as unknown as { photos: Record<string, number[]> }).photos;
@@ -56,12 +71,14 @@ export function modelPhotos(slug: string): ModelPhoto[] {
     const src = `/photos/${slug}-${i + 1}.jpg`;
     const widths = sizes[src];
     const of = PHOTO_OF[slug]?.[i];
+    const garment = of?.garment ?? 'tee';
     return {
       src: src + v(src),
       title: '',
       srcSet: widths?.map((w) => `${src.replace(/\.jpe?g$/, '')}-${w}.webp${v(src)} ${w}w`).join(', '),
-      garment: of?.garment ?? 'tee',
+      garment,
       color: of?.color,
+      live: photoBase(slug, i + 1, garment) ?? undefined,
     };
   });
 }
