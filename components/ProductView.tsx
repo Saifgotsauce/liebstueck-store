@@ -31,7 +31,7 @@ import type { FieldDef, FieldValues } from '@/lib/design/types';
 import { track } from '@/lib/pixel';
 import { productPhotos } from '@/lib/mockups';
 import { modelPhotos, photosFor, type ModelPhoto } from '@/lib/model-photos';
-import ShirtPreview from './ShirtPreview';
+import ShirtPreview, { LivePhoto } from './ShirtPreview';
 import { IconCalendar, IconCheck, IconLock, IconShield, IconTruck, Stars } from './Icons';
 
 type Rating = { average: number; count: number } | null;
@@ -111,18 +111,23 @@ export default function ProductView({
   const trackRef = useRef<HTMLDivElement>(null);
   const g = GARMENTS[garment];
   // Model photos first, then Printful photos; slides refer to them by index.
-  // Only the photos of the garment + colour she picked, and only while a personalised shirt still
-  // says what the photo says. Anything else shows the live preview, which exists in every colour.
+  // Only the photos of the garment + colour she picked. Photos with a blank copy (p.live) show her
+  // own text as she types; any other photo of a personalised shirt only leads while it still says
+  // what she typed. Anything else shows the live preview, which exists in every colour.
   const untouched = useMemo(() => JSON.stringify(values) === JSON.stringify(defaultValues(template)), [values, template]);
-  const model = untouched ? photosFor(slug, garment, color, defaultColor(design, garment, locale)) : [];
+  const model = photosFor(slug, garment, color, defaultColor(design, garment, locale)).filter((p) => untouched || p.live);
   const modelKey = model.map((p) => p.src).join();
   // The real photos of other colours / the other garment stay in the gallery right after the
   // preview, labelled with what they show: she can compare the drawn colour with a real shirt.
   const others = modelPhotos(slug).filter((p) => !model.some((m) => m.src === p.src));
   const photos: ModelPhoto[] = [...model, ...others, ...productPhotos(slug)];
+  const photoColor = (p: ModelPhoto) => p.color ?? defaultColor(design, p.garment ?? 'tee', locale);
+  /** A photo: her own text drawn on the blank copy when there is one, otherwise the file. */
+  const photoArt = (p: ModelPhoto, label: string, className: string, small = false) =>
+    p.live ? <LivePhoto design={slug} garment={p.garment ?? 'tee'} colorKey={photoColor(p)} values={check.values} photo={p.live} label={label} className={className} small={small} /> : null;
   const shownIn = (p: ModelPhoto) => {
     const gk = p.garment ?? 'tee';
-    const c = getColor(GARMENTS[gk], p.color ?? defaultColor(design, gk, locale));
+    const c = getColor(GARMENTS[gk], photoColor(p));
     const what = `${c ? colorLabel(c, locale) : ''} ${garmentText(gk, locale).label}`.trim();
     return locale === 'de' ? `Foto zeigt: ${what}` : `Photo shows: ${what}`;
   };
@@ -434,15 +439,21 @@ export default function ProductView({
                   </div>
                 ) : photos[s] ? (
                   <div className="group/photo relative h-full">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={photos[s].src} srcSet={photos[s].srcSet} sizes="(min-width: 1024px) 50vw, 100vw" alt={T.examplePhoto(design.title)} className="block h-full w-full object-cover object-top" loading={i === 0 ? 'eager' : 'lazy'} fetchPriority={i === 0 ? 'high' : undefined} />
+                    {photoArt(photos[s], T.examplePhoto(design.title), 'block h-full w-full') ?? (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img src={photos[s].src} srcSet={photos[s].srcSet} sizes="(min-width: 1024px) 50vw, 100vw" alt={T.examplePhoto(design.title)} className="block h-full w-full object-cover object-top" loading={i === 0 ? 'eager' : 'lazy'} fetchPriority={i === 0 ? 'high' : undefined} />
+                    )}
                     {s >= model.length && s < model.length + others.length && (
                       <span className="pointer-events-none absolute left-3 top-3 rounded-full bg-white/95 px-3 py-1.5 text-[0.95rem] font-bold text-ink shadow-sm ring-1 ring-lilac-line">{shownIn(photos[s])}</span>
                     )}
                     {/* Computers: the second photo of the same shirt fades in on hover (phones swipe to it). */}
                     {i === 0 && model.length > 1 && wide && (
-                      // eslint-disable-next-line @next/next/no-img-element
-                      <img src={model[1].src} srcSet={model[1].srcSet} sizes="50vw" alt="" aria-hidden="true" className="absolute inset-0 block h-full w-full object-cover object-top opacity-0 transition-opacity duration-300 group-hover/photo:opacity-100 motion-reduce:transition-none" loading="lazy" />
+                      <div aria-hidden="true" className="absolute inset-0 bg-white opacity-0 transition-opacity duration-300 group-hover/photo:opacity-100 motion-reduce:transition-none">
+                        {photoArt(model[1], '', 'block h-full w-full') ?? (
+                          // eslint-disable-next-line @next/next/no-img-element
+                          <img src={model[1].src} srcSet={model[1].srcSet} sizes="50vw" alt="" className="block h-full w-full object-cover object-top" loading="lazy" />
+                        )}
+                      </div>
                     )}
                   </div>
                 ) : null}
@@ -470,8 +481,10 @@ export default function ProductView({
                   <ShirtPreview design={slug} garment={garment} colorKey={color} values={check.values} label="" className="block h-full w-full" view="main" />
                 </HeroSlide>
               ) : typeof s === 'number' ? (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img src={photos[s]?.src} srcSet={photos[s]?.srcSet} sizes="90px" alt="" className="block aspect-square w-full object-cover" loading="lazy" />
+                (photos[s] && photoArt(photos[s], '', 'block aspect-square w-full', true)) ?? (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img src={photos[s]?.src} srcSet={photos[s]?.srcSet} sizes="90px" alt="" className="block aspect-square w-full object-cover" loading="lazy" />
+                )
               ) : (
                 <ShirtPreview design={slug} garment={s === 'alt' ? altGarment : garment} colorKey={s === 'alt' ? altColor : color} values={check.values} label="" className="block aspect-square w-full" view={s === 'zoom' ? 'zoom' : 'tile'} />
               )}
@@ -969,8 +982,10 @@ export default function ProductView({
 
       <PreviewDialog open={bigPreview} onClose={() => setBigPreview(false)} title={T.previewTitle} closeLabel={T.closePreview} note={bigPhoto !== null ? '' : T.previewNote}>
         {bigPhoto !== null && photos[bigPhoto] ? (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img src={photos[bigPhoto].src} srcSet={photos[bigPhoto].srcSet} sizes="94vw" alt={T.examplePhoto(design.title)} className="block w-full" />
+          photoArt(photos[bigPhoto], T.examplePhoto(design.title), 'block aspect-square w-full') ?? (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img src={photos[bigPhoto].src} srcSet={photos[bigPhoto].srcSet} sizes="94vw" alt={T.examplePhoto(design.title)} className="block w-full" />
+          )
         ) : (
           <ShirtPreview design={slug} garment={garment} colorKey={color} values={check.values} label={T.closeUp} className="block aspect-square w-full" view="zoom" />
         )}

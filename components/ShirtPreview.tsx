@@ -29,6 +29,16 @@ export default function ShirtPreview({ design, garment, colorKey, values, label,
   return <DrawnPreview garment={garment} hex={color.hex} light={color.ink === 'dark'} design={markup} label={label} className={className} />;
 }
 
+/**
+ * A real model photo with the print removed and her own text drawn on it, so the photos update
+ * as she types (photos with a blank copy in lib/design-bases.ts).
+ */
+export function LivePhoto({ design, garment, colorKey, values, photo, label, className, small }: Omit<Props, 'view'> & { photo: MockupColor }) {
+  const color = getColor(GARMENTS[garment], colorKey) ?? GARMENTS[garment].colors[0];
+  const markup = getTemplate(design).render(values, designPalette(design, color));
+  return <PhotoPreview photo={small ? tilePhoto(photo) : photo} garment={garment} design={markup} label={label} className={className} view="full" />;
+}
+
 function PhotoPreview({ photo, garment, design, label, className, view = 'full' }: { photo: MockupColor; garment: GarmentKey; design: string; label: string; className?: string; view: Props['view'] }) {
   const { w, h } = photo;
   const { d, viewBox } = mockupGeometry(photo, garment, view);
