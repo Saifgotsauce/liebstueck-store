@@ -5,7 +5,9 @@
 
 import Link from 'next/link';
 import { useRef, useState } from 'react';
+import CustomerPhotoStrip from './CustomerPhotoStrip';
 import { Stars } from './Icons';
+import type { CustomerPhoto } from '@/lib/customer-photos';
 import { trackEvent } from '@/lib/analytics';
 import { productPath } from '@/lib/locale';
 import { REVIEW_LIMITS, type Rating, type Review } from '@/lib/reviews';
@@ -201,6 +203,7 @@ export default function Reviews({
   initial,
   rating,
   storeWide = [],
+  photos = [],
 }: {
   design: string;
   designTitle: string;
@@ -208,6 +211,8 @@ export default function Reviews({
   rating: Rating | null;
   /** Reviews of the store's other shirts, shown (labelled with their shirt) while this one has none */
   storeWide?: ShownReview[];
+  /** Customers wearing their shirts, in the slow-scrolling strip */
+  photos?: CustomerPhoto[];
 }) {
   const [list, setList] = useState(initial);
   const [open, setOpen] = useState(false);
@@ -236,6 +241,8 @@ export default function Reviews({
           {others.length ? 'No reviews on this shirt yet. Here’s what women said about our others.' : 'No reviews on this one yet. Got it? Tell the next woman what you think.'}
         </p>
       )}
+
+      {photos.length > 0 && <CustomerPhotoStrip photos={photos} className="mt-5" />}
 
       {posted && (
         <p className="mt-4 max-w-xl rounded-2xl bg-white p-4 font-bold ring-2 ring-violet" role="status">

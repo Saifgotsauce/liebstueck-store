@@ -121,6 +121,36 @@
       1200
     ]
   },
+  "customerPhotos": {
+    "/customer-photos/fine-wine-cheap-tequila-friends.jpg": [
+      480,
+      800
+    ],
+    "/customer-photos/good-grandmas-bad-words-friends.jpg": [
+      480,
+      800
+    ],
+    "/customer-photos/retired-from-parenting-hoodie-kitchen.jpg": [
+      480,
+      800
+    ],
+    "/customer-photos/retired-from-parenting-tee-mirror.jpg": [
+      480,
+      800
+    ],
+    "/customer-photos/snack-dealer-car.jpg": [
+      480,
+      800
+    ],
+    "/customer-photos/spoiling-is-my-cardio-hoodie-mirror.jpg": [
+      480,
+      800
+    ],
+    "/customer-photos/spoiling-is-my-cardio-tee.jpg": [
+      480,
+      800
+    ]
+  },
   "mockups": {
     "same": {
       "/mockups/hoodie/149888-overlay.webp": "/mockups/hoodie/149880-overlay.webp",
@@ -165,6 +195,13 @@
     "/photos/too-old-for-drama-1.jpg": "3fc6bd513655d7598af090642cbfeef1",
     "/photos/too-old-for-drama-2.jpg": "0bd5a5ac9c231c2d2384e25e85bc99f3",
     "/photos/vintage-knees-1.jpg": "aa83d0da94023802ea1508787d1b14d4",
+    "/customer-photos/fine-wine-cheap-tequila-friends.jpg": "911351b8d422ad64580d4680e81cd079",
+    "/customer-photos/good-grandmas-bad-words-friends.jpg": "e3eb5dd4dc1c7cad300a4d45ed779ea5",
+    "/customer-photos/retired-from-parenting-hoodie-kitchen.jpg": "6f26a34190e8cf89a2c88ac22899fc18",
+    "/customer-photos/retired-from-parenting-tee-mirror.jpg": "962daa781d783fd9db845e725c394612",
+    "/customer-photos/snack-dealer-car.jpg": "6dd890afbd6afbdeb59874959b941bfb",
+    "/customer-photos/spoiling-is-my-cardio-hoodie-mirror.jpg": "04f994f61840bd8bcfdd57bed9619443",
+    "/customer-photos/spoiling-is-my-cardio-tee.jpg": "d39e53a2f0aca2c3ee88cdf876ac5efe",
     "/mockups/designs/retired-from-parenting-hoodie-heather.webp": "aaef7181f4efb93c0106df3f5df55c91",
     "/mockups/designs/retired-from-parenting-tee-heather.webp": "086d52a045dd8dcce22cb1cd701a34e5",
     "/mockups/designs/the-grandma-they-warned-you-about-photo-1.webp": "78222ece8e36d5bc1e23c90a28702104",

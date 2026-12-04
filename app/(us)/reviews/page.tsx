@@ -1,7 +1,9 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Stars } from '@/components/Icons';
+import CustomerPhotoStrip from '@/components/CustomerPhotoStrip';
 import { ReviewCard } from '@/components/Reviews';
+import { customerPhotos } from '@/lib/customer-photos';
 import { getDesign } from '@/lib/designs';
 import { ROUTES } from '@/lib/locale';
 import { allReviews, summarize } from '@/lib/server/reviews';
@@ -19,6 +21,7 @@ export default async function ReviewsPage() {
   const reviews = (await allReviews('en')).map((r) => ({ ...r, designTitle: r.design ? getDesign(r.design)?.title : undefined }));
   const rating = summarize(reviews);
   const withPhotos = reviews.filter((r) => r.photo).length;
+  const photos = customerPhotos();
 
   return (
     <>
@@ -43,6 +46,12 @@ export default async function ReviewsPage() {
           </p>
         </div>
       </section>
+
+      {photos.length > 0 && (
+        <section className="pt-10" aria-label="Photos from customers">
+          <CustomerPhotoStrip photos={photos} innerClassName="wrap max-w-5xl" stripClassName="" />
+        </section>
+      )}
 
       <section className="wrap max-w-5xl py-12" aria-label="Reviews">
         {reviews.length > 0 ? (
