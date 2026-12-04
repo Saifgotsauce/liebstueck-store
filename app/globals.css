@@ -106,9 +106,14 @@
 
   /* Customer photo strip (components/CustomerPhotoStrip.tsx): a slow sideways drift that stops
      under her finger or mouse, or with the Pause button. Soft fade at both edges. */
-  .cps { overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent); mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent); }
+  /* contain: the long photo row never counts toward the width of whatever it sits in */
+  .cps { contain: inline-size; min-width: 0; overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent); mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent); }
   .cps-track { display: flex; width: max-content; animation: cps-drift var(--cps-duration, 50s) linear infinite; will-change: transform; }
-  .cps:hover .cps-track, .cps:focus-within .cps-track, .cps[data-stopped] .cps-track { animation-play-state: paused; }
+  .cps[data-stopped] .cps-track { animation-play-state: paused; }
+  /* Keyboard focus stops it (WCAG); a tapped link that stays focused after "back" must not */
+  .cps:has(:focus-visible) .cps-track { animation-play-state: paused; }
+  /* Mouse only: phones keep :hover stuck after a touch, which would leave it paused. Fingers pause it from the component. */
+  @media (hover: hover) and (pointer: fine) { .cps:hover .cps-track { animation-play-state: paused; } }
   .cps-item a:hover img { transform: scale(1.03); }
   .cps-item img { transition: transform .4s ease; }
   @keyframes cps-drift { from { transform: translateX(0); } to { transform: translateX(-50%); } }

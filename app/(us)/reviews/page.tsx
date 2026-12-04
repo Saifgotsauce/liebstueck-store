@@ -49,7 +49,7 @@ export default async function ReviewsPage() {
 
       {photos.length > 0 && (
         <section className="pt-10" aria-label="Photos from customers">
-          <CustomerPhotoStrip photos={photos} innerClassName="wrap max-w-5xl" stripClassName="" />
+          <CustomerPhotoStrip photos={photos} innerClassName="wrap max-w-5xl" stripClassName="" eager />
         </section>
       )}
 

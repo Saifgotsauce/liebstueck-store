@@ -391,7 +391,7 @@ export default function ProductView({
   const cLabel = colorLabel(colorObj, locale);
 
   return (
-    <div className="grid grid-cols-1 gap-4 md:gap-7 lg:grid-cols-[1.1fr_1fr] lg:gap-14">
+    <div className="grid grid-cols-1 gap-4 md:gap-7 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:gap-14">
       {/* ── Gallery ─────────────────────────────────────────── */}
       <div className="-mx-[1.1rem] min-w-0 md:mx-0 lg:sticky lg:top-6 lg:self-start">
         <div className="relative">
@@ -505,7 +505,8 @@ export default function ProductView({
       </div>
 
       {/* ── Buy box ─────────────────────────────────────────── */}
-      <div>
+      {/* min-w-0: wide content (the photo strip in the reviews) must never widen this column */}
+      <div className="min-w-0">
         {rating && (
           <a href="#reviews" className="mb-2 flex items-center gap-2 text-ink no-underline">
             <Stars value={rating.average} className="text-[#E8A317]" />
