@@ -43,7 +43,7 @@ Most people over 50 need reading glasses for small type, and phone screens are w
 | Forms | A visible label above every box. Placeholder text is an example, never the label |
 | Motion | None needed. If something moves, it must respect "reduce motion" and never block reading |
 
-**One moving thing, on purpose:** the customer photo strip (`components/CustomerPhotoStrip.tsx`, product-page reviews and `/reviews`). The owner asked for it (Dec 2026) because other stores' product pages show customer photos and reels this way. It stays allowed only as built: photos only (the shirt name under each is the only text), slow (~7 s per photo), stops under a finger or mouse, has a "Pause the photos" button, and doesn't move at all with "reduce motion" on. Real customer photos only, listed in `data/customer-photos.json`. No other carousels or tickers.
+**One moving thing, on purpose:** the customer photo strip (`components/CustomerPhotoStrip.tsx`, product-page reviews and `/reviews`). The owner asked for it (Dec 2026) because other stores' product pages show customer photos and reels this way. It stays allowed only as built: photos only (the shirt name under each is the only text), gentle (~3.5 s per photo; owner found 7 s too slow), stops under a finger or mouse, has a "Pause the photos" button, and doesn't move at all with "reduce motion" on. Real customer photos only, listed in `data/customer-photos.json`. No other carousels or tickers.
 
 ## 3. Photos
 

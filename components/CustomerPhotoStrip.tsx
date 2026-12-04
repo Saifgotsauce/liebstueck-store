@@ -13,7 +13,7 @@ import { useEffect, useRef, useState } from 'react';
 import type { CustomerPhoto } from '@/lib/customer-photos';
 
 /** Seconds each photo takes to drift past: slow enough to look at, never a ticker. */
-const SECONDS_PER_PHOTO = 7;
+const SECONDS_PER_PHOTO = 3.5;
 
 function Card({ p, show, copy }: { p: CustomerPhoto; show: boolean; copy?: boolean }) {
   const inner = (
