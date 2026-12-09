@@ -1,7 +1,7 @@
 import crypto from 'node:crypto';
 import { NextResponse } from 'next/server';
 import type Stripe from 'stripe';
-import { brand, formatPrice as fmtPrice, promise, siteUrl } from '@/lib/config';
+import { brand, community, formatPrice as fmtPrice, promise, siteUrl } from '@/lib/config';
 import { colorLabel, garmentText, printPlacement } from '@/lib/catalog';
 import { agbHtml, widerrufsbelehrungHtml } from '@/lib/legal-de';
 import { ROUTES } from '@/lib/locale';
@@ -165,6 +165,7 @@ ${row('Total', formatPrice(total), true)}</table>
 <p>Shipping to: ${escapeHtml([shipping.name, a.line1, a.line2, `${a.city ?? ''}, ${a.state ?? ''} ${a.postal_code ?? ''}`].filter(Boolean).join(', '))}</p>
 <p>Your order is printed just for you and usually ships within 2–5 business days. We’ll email you the tracking link as soon as it’s on its way.</p>
 <p style="color:#5E5468">Our promise: if we get it wrong, we fix it free. Wrong size? Reply to this email within ${promise.problemDays} days of delivery and we’ll send the right one for ${formatPrice(promise.sizeSwapCents)}. You keep the first.</p>
+<p>While it’s being printed: <strong>${escapeHtml(community.name)}</strong> is our free, private Facebook group for stories, opinions and good recommendations. You don’t need to buy anything else to belong. <a href="${siteUrl}${community.path}?utm_source=email&utm_medium=transactional&utm_campaign=order_confirmation" style="color:#5B2A86;font-weight:bold">Take a look</a></p>
 <p style="background:#F2ECF8;border-radius:10px;padding:12px 14px"><strong>Give ${FRIEND}, get ${REWARD}.</strong> Get your friend code and every friend who orders earns you ${REWARD} off. <a href="${siteUrl}${REFERRAL.path}">Get my code</a></p>
 <p style="font-size:14px;color:#5E5468"><a href="${siteUrl}/returns/">Our promise</a> · <a href="${siteUrl}/terms/">Terms</a></p>`,
     );

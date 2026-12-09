@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import CommunityInvite from '@/components/CommunityInvite';
 import Coupons from '@/components/Coupons';
 import HeroTry from '@/components/HeroTry';
 import { IconChat, IconCheck, IconLock, IconShield, IconTruck } from '@/components/Icons';
@@ -15,6 +16,7 @@ import { defaultValues, getTemplate } from '@/lib/design/templates';
 import { ROUTES, productPath, shopPath } from '@/lib/locale';
 import { MESSAGES } from '@/lib/messages';
 import { PROMISE } from '@/lib/promise';
+import { TABLE, tableHref } from '@/lib/community';
 
 // US home page, built to docs/design-rules.md: real women her age first, big readable type, the promise
 // and the "what happens next" steps in plain sight, one red button per section.
@@ -26,7 +28,7 @@ export default function HomeUS() {
   const routes = ROUTES.en;
   const fmt = (c: number) => formatPrice(c, locale);
   const DESIGNS = designsFor(locale);
-  const VIBES = vibesFor(locale);
+  const VIBES = vibesFor(locale).filter((v) => !v.secondary);
   const holiday = holidayDeadline(locale);
   // The shirts with photos on real-looking women lead (the same ten the ads test).
   const featured = Object.keys(MODEL_PHOTOS).map((slug) => getDesign(slug)!).filter(Boolean);
@@ -66,6 +68,14 @@ export default function HomeUS() {
                 </li>
               ))}
             </ul>
+            {/* Shopping stays the main thing here; the community gets one quiet line (docs/community.md) */}
+            <p className="mt-5 text-[1.05rem]">
+              Not shopping today?{' '}
+              <Link href={tableHref('hero')} prefetch={false} className="font-bold text-violet underline">
+                Pull up a chair at {TABLE}
+              </Link>
+              , our free group.
+            </p>
           </div>
           <div className="order-1 lg:order-2">
             <Photo
@@ -213,6 +223,9 @@ export default function HomeUS() {
           })}
         </ul>
       </section>
+
+      {/* ── The Seasoned Table: after she's seen the shirts and the collections, never before */}
+      <CommunityInvite placement="home" className="mt-20" />
 
       {/* ── Personalize: live demo on a readable shirt ─────────────────────────── */}
       <section className="mt-20 bg-violet text-white" aria-labelledby="personal">

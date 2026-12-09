@@ -11,7 +11,7 @@ import type { AccentKey, FieldDef } from './design/types';
 import type { Locale } from './locale';
 import { DESIGNS_DE, VIBES_DE } from './designs-de';
 
-/** US: aging, grandma, retired, birthday, for-him, holiday · DE: see lib/designs-de.ts */
+/** US: unbothered, says-it, grandma, retired, birthday, for-him, holiday · DE: see lib/designs-de.ts */
 export type VibeKey = string;
 
 export type Vibe = {
@@ -30,26 +30,39 @@ export type Vibe = {
   tagline: string;
   /** "Perfect for …" line in the benefits list. */
   occasion: string;
+  /**
+   * Not one of her collections (e.g. gifts for him): kept off the desktop menu and the home page's
+   * "kind of trouble" list, still in the phone menu, the footer and the shop.
+   */
+  secondary?: boolean;
 };
 
+// US collections are sorted by attitude, not by age or life stage (Dec 2026, docs/community.md):
+// the brand is "Not old. Seasoned.", so no collection is called "Aging". Old URLs redirect in
+// next.config.mjs (/shop/aging/ → /shop/unbothered/).
 export const VIBES: Vibe[] = [
   {
-    key: 'aging', nav: 'Aging', name: 'Aging, Unbothered', blurb: 'Getting older? Getting louder.', searchTerm: 'funny shirts for women over 50',
-    hook: 'Getting older? Getting louder.', tagline: 'For women who stopped acting their age on purpose.',
+    key: 'unbothered', nav: 'Unbothered', name: 'Unbothered', blurb: 'Not slowing down. Not asking permission.', searchTerm: 'funny shirts for women over 50',
+    hook: 'Not old. Seasoned.', tagline: 'For women who stopped acting their age on purpose.',
     occasion: 'Perfect for birthdays, Mother’s Day or just because',
   },
   {
-    key: 'grandma', nav: 'Grandma', name: 'Grandma Era', blurb: 'Spoil them rotten. Hand them back.', searchTerm: 'funny grandma shirts',
+    key: 'says-it', nav: 'Out Loud', name: 'Says It Out Loud', blurb: 'No filter. No regrets. Some eye-rolling.', searchTerm: 'funny sarcastic shirts for women',
+    hook: 'Said it. Meant it.', tagline: 'For women who say what everyone else is thinking.',
+    occasion: 'Perfect for the friend with no filter, or just because',
+  },
+  {
+    key: 'grandma', nav: 'Grandma', name: 'Grandma Rules', blurb: 'Her house. Her rules. Spoil them, send them home.', searchTerm: 'funny grandma shirts',
     hook: 'Spoil them rotten. Send them home.', tagline: 'For grandmas who make the rules now.',
     occasion: 'Perfect for Mother’s Day, birthdays and new-grandma news',
   },
   {
-    key: 'retired', nav: 'Retired', name: 'Retired & Loving It', blurb: 'Out of office. Permanently. Don’t call.', searchTerm: 'funny retirement shirts',
-    hook: 'Off the clock. Forever.', tagline: 'For people who clocked out and aren’t clocking back in.',
+    key: 'retired', nav: 'Off the Clock', name: 'Off the Clock', blurb: 'Out of office. Permanently. Don’t call.', searchTerm: 'funny retirement shirts',
+    hook: 'Off the clock. Forever.', tagline: 'For women who clocked out and aren’t clocking back in.',
     occasion: 'Perfect for retirement parties and the first Monday off',
   },
   {
-    key: 'birthday', nav: 'Birthdays', name: 'Milestone Birthdays', blurb: '50, 60, 70 and not asking anyone’s permission.', searchTerm: 'funny 50th, 60th and 70th birthday shirts',
+    key: 'birthday', nav: 'Birthdays', name: 'Big Birthdays', blurb: '50, 60, 70 and not asking anyone’s permission.', searchTerm: 'funny 50th, 60th and 70th birthday shirts',
     hook: 'Big number. Bigger attitude.', tagline: 'For the birthday girl who isn’t slowing down.',
     occasion: 'Perfect for 50th, 60th and 70th birthdays',
   },
@@ -57,6 +70,7 @@ export const VIBES: Vibe[] = [
     key: 'for-him', nav: 'For Him', name: 'Gifts for Him', blurb: 'For grandpas, husbands and professional nappers.', searchTerm: 'funny gifts for grandpa and dad',
     hook: 'The gift he’ll actually wear.', tagline: 'For grandpas, husbands and nap champions.',
     occasion: 'Perfect for Father’s Day, birthdays and Christmas',
+    secondary: true,
   },
   {
     key: 'holiday', nav: 'Holiday', name: 'Holiday Shop', blurb: 'Family Christmas shirts and festive sass.', searchTerm: 'funny family Christmas shirts',
@@ -110,11 +124,11 @@ const birthYear = (def: string) => year(def, { label: 'Birth year', min: 1920, m
 const age = (def: string): FieldDef => ({ key: 'age', type: 'number', label: 'Age', help: 'The birthday number, e.g. 50, 60 or 70.', min: 18, max: 110, required: true, default: def });
 
 export const DESIGNS: Design[] = [
-  // ── Aging, Unbothered ─────────────────────────────────────────────────────
+  // ── Unbothered (and, below, Says It Out Loud) ─────────────────────────────────────────────────────
   {
     slug: 'not-old-seasoned',
     title: 'Not Old. Seasoned.',
-    vibe: 'aging',
+    vibe: 'unbothered',
     accent: 'red',
     color: 'black',
     featured: true,
@@ -130,7 +144,7 @@ export const DESIGNS: Design[] = [
   {
     slug: 'coffee-hot-flashes-spite',
     title: 'Powered by Coffee, Hot Flashes & Spite',
-    vibe: 'aging',
+    vibe: 'unbothered',
     accent: 'red',
     color: 'heather',
     featured: true,
@@ -148,7 +162,7 @@ export const DESIGNS: Design[] = [
   {
     slug: 'fluent-in-sarcasm',
     title: 'Fluent in Sarcasm. Rusty in Patience.',
-    vibe: 'aging',
+    vibe: 'says-it',
     accent: 'gold',
     color: 'navy',
     blurb: 'Decades of practice, no plans to stop. Patience not included.',
@@ -164,7 +178,7 @@ export const DESIGNS: Design[] = [
   {
     slug: 'fine-wine-cheap-tequila',
     title: 'Aging Like Fine Wine, Acting Like Cheap Tequila',
-    vibe: 'aging',
+    vibe: 'unbothered',
     accent: 'pink',
     color: 'maroon',
     blurb: 'Classy on the label. Trouble after the second glass. Consider everyone warned.',
@@ -180,7 +194,7 @@ export const DESIGNS: Design[] = [
   {
     slug: 'vintage-knees',
     title: 'Vintage Knees, Limited Edition Attitude',
-    vibe: 'aging',
+    vibe: 'unbothered',
     accent: 'red',
     color: 'white',
     blurb: 'The knees have some miles on them. The attitude is in mint condition and not for sale.',
@@ -198,7 +212,7 @@ export const DESIGNS: Design[] = [
   {
     slug: 'peaked-honey',
     title: 'Peaked? Honey, I’m Just Getting Started',
-    vibe: 'aging',
+    vibe: 'unbothered',
     accent: 'red',
     color: 'heather',
     blurb: 'For the woman who heard “slow down” and laughed. Peaked? Please. She’s just warming up.',
@@ -214,7 +228,7 @@ export const DESIGNS: Design[] = [
   {
     slug: 'too-old-for-drama',
     title: 'Too Old for Drama, Just Right for Wine',
-    vibe: 'aging',
+    vibe: 'unbothered',
     accent: 'pink',
     color: 'black',
     blurb: 'Too old for drama. Too smart to waste good wine on the people who start it.',
@@ -231,7 +245,7 @@ export const DESIGNS: Design[] = [
   {
     slug: 'status-report',
     title: 'Status Report: Unbothered, Moisturized, Mildly Judgmental',
-    vibe: 'aging',
+    vibe: 'says-it',
     accent: 'teal',
     color: 'heather',
     blurb: 'All three boxes checked before breakfast. Yes, she’s judging yours.',
@@ -240,7 +254,7 @@ export const DESIGNS: Design[] = [
   {
     slug: 'dont-do-mornings',
     title: 'I Don’t Do Mornings. Or Most Afternoons.',
-    vibe: 'aging',
+    vibe: 'unbothered',
     accent: 'gold',
     color: 'navy',
     blurb: 'Mornings aren’t happening. Afternoons are a maybe. Bring coffee and keep your voice down.',
@@ -257,7 +271,7 @@ export const DESIGNS: Design[] = [
   {
     slug: 'say-what-im-thinking',
     title: 'Warning: May Spontaneously Say What I’m Thinking',
-    vibe: 'aging',
+    vibe: 'says-it',
     accent: 'red',
     color: 'white',
     blurb: 'Consider yourself warned. The filter left years ago and nobody misses it.',
@@ -275,7 +289,7 @@ export const DESIGNS: Design[] = [
   {
     slug: 'older-i-get-heller-no',
     title: 'The Older I Get, the Heller the No',
-    vibe: 'aging',
+    vibe: 'says-it',
     accent: 'gold',
     color: 'black',
     famous: true,
@@ -611,7 +625,7 @@ export const DESIGNS: Design[] = [
   {
     slug: 'my-filter-retired-first',
     title: 'My Filter Retired Before I Did',
-    vibe: 'retired',
+    vibe: 'says-it',
     accent: 'red',
     color: 'black',
     blurb: 'It put in its notice years ago. Nobody threw it a party.',

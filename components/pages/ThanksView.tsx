@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import ReferSection from '@/components/ReferSection';
+import CommunityInvite from '@/components/CommunityInvite';
 import { useEffect, useRef, useState } from 'react';
 import { useCart } from '@/lib/cart';
 import { useLocale } from '@/lib/i18n';
@@ -53,6 +54,7 @@ export default function ThanksView() {
           <p className="mt-3 font-bold">{T.total(formatPrice(summary.amountTotal))}</p>
         </div>
       )}
+      {/* Order first; the friend code stays where it was; the group comes after the next steps */}
       {locale === 'en' && (
         <section className="mt-10 rounded-2xl bg-lilac p-5 sm:p-7" aria-labelledby="refer-thanks">
           <ReferSection headingId="refer-thanks" compact />
@@ -67,6 +69,7 @@ export default function ThanksView() {
           <ContactCard className="mt-8" />
         </section>
       )}
+      {locale === 'en' && <CommunityInvite placement="thanks" className="mt-10" />}
       <p className="mt-8">{T.questions}</p>
       <Link href={routes.shop} className="btn btn-line mt-6">
         {T.back}

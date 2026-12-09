@@ -1,4 +1,4 @@
-# Seasoned – funny shirts for women who are aging out loud (US store + German store at /de/)
+# Seasoned – funny shirts for women who stopped asking permission (US store + German store at /de/)
 
 Next.js shop in the style of Regular Mess: a big catalog of slogan tees and hoodies, shop by vibe,
 live personalization (names, years, ages), bundle savings, Stripe Checkout and automatic

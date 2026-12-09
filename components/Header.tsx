@@ -6,9 +6,14 @@ import { usePathname } from 'next/navigation';
 import { useCart } from '@/lib/cart';
 import { holidayDeadline } from '@/lib/dates';
 import { vibeNav, vibesFor } from '@/lib/designs';
+import { community } from '@/lib/config';
+import { trackEvent } from '@/lib/analytics';
 import { useLocale } from '@/lib/i18n';
 import { ROUTES, shopPath } from '@/lib/locale';
 import { Logo } from './Logo';
+
+// Small laptops (1024–1279px) can't fit every collection on one line: these two move to "All shirts" there.
+const LG_HIDDEN = ['birthday', 'holiday'];
 
 export default function Header() {
   const { totals, ready } = useCart();
@@ -44,18 +49,28 @@ export default function Header() {
         <Link href={routes.home} prefetch={false} className="flex min-h-12 items-center text-violet no-underline" aria-label={t.header.home}>
           <Logo />
         </Link>
-        <nav aria-label={t.header.nav} className="hidden items-center gap-6 lg:flex">
+        <nav aria-label={t.header.nav} className="hidden items-center gap-4 whitespace-nowrap text-[1rem] lg:flex xl:gap-5 xl:text-[1.05rem]">
           <Link href={routes.shop} className="font-bold no-underline hover:text-violet">
             {t.common.allShirts}
           </Link>
-          {vibes.map((v) => (
-            <Link key={v.key} href={shopPath(locale, v.key)} className="font-medium no-underline hover:text-violet" aria-current={pathname === shopPath(locale, v.key) ? 'page' : undefined}>
+          {vibes.filter((v) => !v.secondary).map((v) => (
+            <Link key={v.key} href={shopPath(locale, v.key)} className={`font-medium no-underline hover:text-violet ${LG_HIDDEN.includes(v.key) ? 'hidden xl:inline' : ''}`} aria-current={pathname === shopPath(locale, v.key) ? 'page' : undefined}>
               {vibeNav(v)}
             </Link>
           ))}
           {locale === 'en' && (
-            <Link href={ROUTES.en.about} className="font-medium no-underline hover:text-violet" aria-current={pathname === ROUTES.en.about ? 'page' : undefined}>
+            <Link href={ROUTES.en.about} className="hidden font-medium no-underline hover:text-violet 2xl:inline" aria-current={pathname === ROUTES.en.about ? 'page' : undefined}>
               Our story
+            </Link>
+          )}
+          {locale === 'en' && (
+            <Link
+              href={community.path}
+              className="font-bold text-violet no-underline hover:text-ink"
+              aria-current={pathname === community.path || pathname === community.path.slice(0, -1) ? 'page' : undefined}
+              onClick={() => trackEvent('CommunityCtaClick', { placement: 'header' })}
+            >
+              {community.name}
             </Link>
           )}
         </nav>
@@ -85,6 +100,14 @@ export default function Header() {
                 </Link>
               </li>
             ))}
+            {locale === 'en' && (
+              <li>
+                <Link href={community.path} className="flex min-h-14 flex-col justify-center py-2 no-underline" onClick={() => trackEvent('CommunityCtaClick', { placement: 'menu' })}>
+                  <span className="text-lg font-bold text-violet">{community.name}</span>
+                  <span className="text-[0.95rem] text-ink-soft">Free. Stories, opinions and good recommendations.</span>
+                </Link>
+              </li>
+            )}
             {locale === 'en' && (
               <li className="flex flex-wrap gap-x-6 gap-y-1 pt-3">
                 <Link href={ROUTES.en.about} className="flex min-h-12 items-center font-bold text-violet no-underline">

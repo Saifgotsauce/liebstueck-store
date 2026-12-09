@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import CommunityInvite from '@/components/CommunityInvite';
 import { IconCheck } from '@/components/Icons';
 import { ContactCard, Photo } from '@/components/Trust';
 import { brand } from '@/lib/config';
@@ -44,7 +45,7 @@ export default function About() {
               Who we make them for
             </h2>
             <p className="mt-4">
-              You don’t feel old, and you’re done being treated like you are. You’ve earned your opinions, your laugh lines and your right to say no, loudly. Our shirts say it for you: sarcasm, spite, coffee, wine, grandkids if you’ve got them, and a lot of doing exactly what you want.
+              You don’t feel old, and you’re done being treated like you are. You’ve earned your opinions, your laugh lines and your right to say no, loudly. Our shirts say it for you: sarcasm, spite, coffee, wine, grandkids if you’ve got them, and a lot of doing exactly what you want. That’s why the shop is sorted by attitude, not by age.
             </p>
             <p className="mt-4">What you won’t find here: “over the hill” jokes, bladder jokes, or anything that makes getting older sound like a problem. It isn’t one. Other people’s opinions about it might be.</p>
           </section>
@@ -59,15 +60,15 @@ export default function About() {
             <p className="mt-4">If you like what we do, wear it loud and tell a friend. That’s how small shops stay open.</p>
           </section>
 
-          <section aria-labelledby="together">
-            <h2 id="together" className="text-[2.1rem] sm:text-[2.4rem]">
-              Strong women, together
+          {/* Buying is never the ticket in (docs/community.md): the group is for the conversation. */}
+          <CommunityInvite placement="about" />
+
+          <section aria-labelledby="photos">
+            <h2 id="photos" className="text-[2.1rem] sm:text-[2.4rem]">
+              Show us yours
             </h2>
             <p className="mt-4">
-              We’re building a community of women who refuse to shrink, slow down or sit quietly in the corner. Women who say what they think, laugh too loud and wear it on their chest. Put on a {brand.name} shirt and you’re in.
-            </p>
-            <p className="mt-4">
-              Send us a photo of you in yours. We’d love to see it, and with your OK we’ll share it so the next woman knows she’s in good company.{' '}
+              Send us a photo of you in your shirt. We’d love to see it, and only with your OK will we share it, so the next woman knows she’s in good company.{' '}
               {brand.messengerUrl ? (
                 <a href={brand.messengerUrl} className="font-bold text-violet" target="_blank" rel="noopener noreferrer">
                   Message us on Facebook

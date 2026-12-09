@@ -9,13 +9,30 @@ export const brand = {
   tagline: 'Not old. Seasoned.',
   // Browser tab + search results
   description:
-    'Funny shirts for women who are getting older out loud: aging, grandma life, retirement and milestone birthdays. Personalize with names and years. Printed to order.',
+    'Funny shirts for women who stopped asking permission: unbothered, outspoken, grandmas who make the rules, retired and big birthdays. Personalize with names and years. Printed to order.',
   email: 'hello@oldseasoned.com', // public support address (shown on the site)
   /** Facebook Messenger link for the shop's page, e.g. 'https://m.me/oldseasoned'. Hidden while empty. */
   messengerUrl: '',
   /** How support emails and pages sign off. Never invent a person (docs/design-rules.md §5). */
   signOff: 'The Seasoned team',
 };
+
+/**
+ * The Seasoned Table: the free private Facebook group (docs/community.md).
+ * While `groupUrl` is empty the site says the doors open soon and only offers the email list.
+ * Paste the group's link here (e.g. 'https://www.facebook.com/groups/theseasonedtable') once the
+ * group is set up, seeded and someone is moderating it, and every invitation switches to "Join".
+ */
+export const community = {
+  name: 'The Seasoned Table',
+  path: '/the-seasoned-table/',
+  groupUrl: '',
+  /** Shown next to the email form. Must match what you really send. */
+  noteCadence: 'about twice a month',
+  /** Change the version whenever the consent sentence on the form changes (kept with each sign-up). */
+  consentVersion: 'note-v1-2026-12-09',
+};
+export const communityOpen = () => community.groupUrl.trim().length > 0;
 
 /** The US store's customer promise (docs/design-rules.md §5). Wording lives in lib/promise.ts. */
 export const promise = {

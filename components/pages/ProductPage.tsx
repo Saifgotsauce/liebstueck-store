@@ -9,6 +9,7 @@ import { designLocale, designsInVibe, getDesign, getVibe } from '@/lib/designs';
 import { productPath, type Locale } from '@/lib/locale';
 import { MESSAGES } from '@/lib/messages';
 import Reviews from '@/components/Reviews';
+import CommunityInvite from '@/components/CommunityInvite';
 import { allReviews, summarize } from '@/lib/server/reviews';
 import { customerPhotos } from '@/lib/customer-photos';
 
@@ -119,6 +120,8 @@ export default async function ProductPage({ slug, locale }: { slug: string; loca
         </section>
       )
       )}
+      {/* Below everything about buying this shirt: never beside or above Add to cart (docs/community.md) */}
+      {locale === 'en' && <CommunityInvite placement="product" className="mt-20" />}
       {more.length > 0 && (
         <section className="mt-20" aria-labelledby="more">
           <h2 id="more" className="text-[2rem] sm:text-[2.4rem]">

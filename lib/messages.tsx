@@ -15,7 +15,7 @@ const en = {
     pct: (p: number) => `${p}%`,
   },
   meta: {
-    title: 'Seasoned – Funny shirts for women who are aging out loud',
+    title: 'Seasoned – Funny shirts for women who stopped asking permission',
     allTitle: 'All shirts',
     allIntro: 'Every joke we’ve got, on soft tees and cozy hoodies. Pick one, or grab a few and pay less for each.',
     personalizedTitle: 'Personalize it',
