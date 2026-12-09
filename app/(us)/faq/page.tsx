@@ -51,6 +51,14 @@ const QA: { q: string; a: React.ReactNode }[] = [
     a: 'Always. Write to us and a real person (not a bot) answers, usually within a day. Our details are at the bottom of this page.',
   },
   {
+    q: 'What is The Seasoned Table?',
+    a: (
+      <>
+        Our free, private Facebook group for women who trade stories, opinions and recommendations. No sales feed, and you never need to buy anything to join. Not on Facebook? You can get the Seasoned note by email instead. <Link href="/the-seasoned-table/?from=faq">See The Seasoned Table</Link>
+      </>
+    ),
+  },
+  {
     q: 'What are the shirts made of?',
     a: 'T-shirts are soft, lightweight 100% combed ring-spun cotton (heather colors are a cotton-poly blend). Hoodies are a cozy 50/50 cotton-poly fleece.',
   },

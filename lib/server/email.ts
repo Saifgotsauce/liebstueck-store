@@ -6,7 +6,7 @@ import { env } from './env';
 // are only logged, so the shop still works while you set things up.
 
 /** `scheduledAt`: ISO time up to 30 days ahead; Resend holds the email and sends it then. */
-export async function sendEmail(to: string, subject: string, html: string, replyTo?: string, scheduledAt?: string) {
+export async function sendEmail(to: string, subject: string, html: string, replyTo?: string, scheduledAt?: string, headers?: Record<string, string>) {
   if (!env.resendApiKey || !env.emailFrom) {
     console.log(`[email skipped – RESEND_API_KEY/EMAIL_FROM missing] to=${to} subject=${subject}`);
     return false;
@@ -14,7 +14,7 @@ export async function sendEmail(to: string, subject: string, html: string, reply
   const res = await fetch(`${process.env.RESEND_API_BASE || 'https://api.resend.com'}/emails`, { // base override only for local tests
     method: 'POST',
     headers: { Authorization: `Bearer ${env.resendApiKey}`, 'Content-Type': 'application/json' },
-    body: JSON.stringify({ from: env.emailFrom, to: [to], subject, html, reply_to: replyTo ?? brand.email, ...(scheduledAt ? { scheduled_at: scheduledAt } : {}) }),
+    body: JSON.stringify({ from: env.emailFrom, to: [to], subject, html, reply_to: replyTo ?? brand.email, ...(scheduledAt ? { scheduled_at: scheduledAt } : {}), ...(headers ? { headers } : {}) }),
   });
   if (!res.ok) {
     console.error('Resend error', res.status, await res.text().catch(() => ''));

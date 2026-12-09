@@ -54,6 +54,26 @@ Custom events (Meta custom events, GA4 snake_case, Clarity events):
 | `CheckoutError` | checkout could not start | `message` |
 | `ReviewFormOpened`, `ReviewPosted` | review form opened / a review went live | `product`, `rating`, `photo` |
 
+### The Seasoned Table and the note (docs/community.md)
+
+Kept apart from the shopping funnel on purpose: never add these to purchase reports, and never count email
+subscribers as group members.
+
+| Event | Fires when | Useful params |
+| --- | --- | --- |
+| `CommunityModuleView` | a community invitation is at least half on screen | `placement` (home, product, thanks, about), `open` (1 = group link set) |
+| `CommunityCtaClick` | a link to the community page is tapped | `placement` (hero is counted on the landing page as `from=hero`; header, menu, home, product, thanks, about, table-hero, table-bottom), `open` |
+| `CommunityLandingView` | `/the-seasoned-table/` opens | `from` (the `?from=` tag, the email's `utm_campaign`, or `direct`), `open` |
+| `FacebookGroupClick` | "Join The Seasoned Table on Facebook" is tapped | `placement` (table-hero, table-bottom) |
+| `NoteFormFocus`, `NoteSignupSubmitted`, `NoteSignupError` | note form touched / sent / failed | `placement` |
+| `NoteSignupConfirmed` | she pressed "Yes, send me the note" on `/note/` | `placement` = where she signed up |
+| `NoteUnsubscribed` | she unsubscribed on `/note/` | |
+
+Links into the community page from the site carry `?from=<placement>` (not `utm_*`, which would overwrite the
+ad that brought her). Emails carry `utm_source=email&utm_medium=transactional|note&utm_campaign=order_confirmation|did_it_fit|welcome`.
+Approved joins, 7-day activation and 30-day contributors happen inside Facebook: count them weekly by hand
+(docs/community.md, "Weekly numbers").
+
 `UiClick` labels for the way to the cart: `sticky-go-to-cart` (product page bar after adding), `added-go-to-cart`
 (confirmation on the product page), `cart-bar-go-to-cart` (bar on shop, collection and home pages).
 
@@ -85,3 +105,4 @@ Change one thing at a time: page **or** ad, never both in the same few days.
 | Nov 21, 2026 | Reviews: no-account review form (stars, name, text, photo) under every US product, `/reviews/` page, footer link. No reviews shown yet | before any reviews existed |
 | Nov 21, 2026 | Tapping a product photo opens it large (Clarity: dead taps on the photo, Nov 20) | 3 dead taps on the Good Grandmas photo in 20 phone visits |
 | Nov 21, 2026 | Good Grandmas: real flat-lay photo leads (tee black), coffee flat lay as hover / 2nd slide, hoodie photo for black hoodie; other colours show the live preview | first screen was a drawn shirt; 70% → 30% scroll drop at 15–20% |
+| Dec 9, 2026 | Collections renamed by attitude (Unbothered, Says It Out Loud, Grandma Rules, Off the Clock, Big Birthdays; Gifts for Him off the desktop menu; `/shop/aging/` → `/shop/unbothered/`). The Seasoned Table page + note sign-up (double opt-in) and invitations: one line in the home hero, a block after the collections, below the product page, on thanks, About, FAQ, footer, menu, order and "Did it fit?" emails. Say What I'm Thinking: forest, maroon, heather and black flat lays | before: collections Aging / Grandma Era / Retired & Loving It / Milestone Birthdays / Gifts for Him / Holiday; no community or email list anywhere |

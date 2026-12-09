@@ -2,7 +2,7 @@
 
 import { FRIEND, REFERRAL, REWARD } from '@/lib/referral';
 import Link from 'next/link';
-import { brand } from '@/lib/config';
+import { brand, community } from '@/lib/config';
 import { vibesFor } from '@/lib/designs';
 import { useLocale } from '@/lib/i18n';
 import { ROUTES, shopPath } from '@/lib/locale';
@@ -12,6 +12,7 @@ import { PaymentLogos } from './Trust';
 const HELP = {
   en: [
     { href: ROUTES.en.about, label: 'Our story' },
+    { href: community.path, label: `${community.name} (free group)` },
     { href: '/reviews/', label: 'Customer reviews' },
     { href: ROUTES.en.faq, label: 'Questions & answers' },
     { href: REFERRAL.path, label: `Give ${FRIEND}, get ${REWARD}` },

@@ -21,3 +21,6 @@ Those rules come from customer research on this exact audience and override gene
   by hand go in `data/reviews.json`. The owner gets an email per review with a take-down link (spam/abuse only).
 - Referral program ("Give $5, get $5", US only): rules + amounts in `lib/referral.ts`, Stripe logic in
   `lib/server/referral.ts`, form `components/ReferForm.tsx`, page `/refer`. Codes are Stripe promotion codes.
+- The Seasoned Table (free Facebook group) + the Seasoned note (email list): read `docs/community.md` first. Group link and
+  cadence in `lib/config.ts` → `community`; copy in `lib/community.ts`. Never put a community invite beside Add to cart, in
+  the cart/checkout, or in a pop-up.

@@ -34,7 +34,8 @@ const state = {
   customers: [] as { id: string; email: string; name: string; metadata: Record<string, string> }[],
   printfulOrders: [] as Record<string, unknown>[],
   createOrderCalls: 0,
-  emails: [] as { to: string[]; subject: string; html: string; scheduled_at?: string }[],
+  emails: [] as { to: string[]; subject: string; html: string; scheduled_at?: string; headers?: Record<string, string> }[],
+  contacts: {} as Record<string, { email: string; first_name?: string; unsubscribed: boolean; properties?: Record<string, string> }>,
   mockupTasks: [] as { body: Record<string, unknown>; printFileStatus: number }[],
 };
 
@@ -85,6 +86,20 @@ const mock = http.createServer(async (req, res) => {
   const raw = Buffer.concat(chunks).toString('utf8');
 
   // Stripe
+  // Resend Contacts (the Seasoned note)
+  if (url.pathname === '/contacts' && req.method === 'POST') {
+    const c = JSON.parse(raw);
+    if (state.contacts[c.email]) return send(res, 409, { name: 'validation_error', message: 'Contact already exists' });
+    state.contacts[c.email] = c;
+    return send(res, 200, { object: 'contact', id: 'contact_' + Object.keys(state.contacts).length });
+  }
+  const contact = url.pathname.match(/^\/contacts\/(.+)$/);
+  if (contact && req.method === 'PATCH') {
+    const e = decodeURIComponent(contact[1]);
+    if (!state.contacts[e]) return send(res, 404, { message: 'not found' });
+    Object.assign(state.contacts[e], JSON.parse(raw));
+    return send(res, 200, { object: 'contact', id: e });
+  }
   if (url.pathname === '/emails' && req.method === 'POST') {
     state.emails.push(JSON.parse(raw));
     return send(res, 200, { id: 'email_' + state.emails.length });
@@ -604,6 +619,40 @@ async function main() {
       ok(r.status === 200, `page ${page}`);
     }
     ok((await fetch(`${A}/p/no-such-shirt/`)).status === 404, 'unknown product → 404');
+
+    // ── Collections by attitude + The Seasoned Table + the note (docs/community.md) ──
+    for (const page of ['/shop/unbothered/', '/shop/says-it/', '/the-seasoned-table/', '/note/']) ok((await fetch(`${A}${page}`)).status === 200, `page ${page}`);
+    const oldVibe = await fetch(`${A}/shop/aging/`, { redirect: 'manual' });
+    ok([301, 308].includes(oldVibe.status) && /\/shop\/(aging|unbothered)/.test(oldVibe.headers.get('location') ?? ''), `old /shop/aging/ redirects (${oldVibe.status} → ${oldVibe.headers.get('location')})`);
+    const followed = await fetch(`${A}/shop/aging/`);
+    ok(followed.url.includes('/shop/unbothered') && followed.status === 200, 'old /shop/aging/ ends on Unbothered');
+    const homeNow = await (await fetch(`${A}/`)).text();
+    ok(homeNow.includes('/the-seasoned-table/?from=') && !homeNow.includes('>Aging<'), 'home links to The Seasoned Table, no "Aging" collection');
+    const tablePage = await (await fetch(`${A}/the-seasoned-table/`)).text();
+    ok(tablePage.includes('Opening soon') && !tablePage.includes('facebook.com/groups'), 'Table page says opening soon while there is no group link');
+    const prodNow = await (await fetch(`${A}/p/say-what-im-thinking/`)).text();
+    ok(prodNow.includes('If this made you laugh') && prodNow.indexOf('If this made you laugh') > prodNow.indexOf('Add to cart'), 'product page invite sits below Add to cart');
+    const noteNoConsent = await fetch(`${A}/api/note`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: 'rita@example.com', source: 'home' }) });
+    ok(noteNoConsent.status === 400 && !state.contacts['rita@example.com'], 'note: no ticked box, no sign-up');
+    const mailsBeforeNote = state.emails.length;
+    const noteSignup = await fetch(`${A}/api/note`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: 'Rita@Example.com', name: 'Rita', source: 'home', consent: true }) });
+    const noteConfirmMail = state.emails.slice(mailsBeforeNote).find((e) => e.to[0] === 'rita@example.com');
+    ok(noteSignup.status === 200 && noteConfirmMail && !state.contacts['rita@example.com'], 'note: confirm email sent, nothing stored yet');
+    const noteLink = noteConfirmMail?.html.match(/href="([^"]*\/note\/\?d=[^"]+)"/)?.[1]?.replace(/&amp;/g, '&') ?? '';
+    const noteQ = new URL(noteLink || 'http://x/').searchParams;
+    const noteBad = await fetch(`${A}/api/note/confirm`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ d: noteQ.get('d'), s: 'x'.repeat(32) }) });
+    ok(noteBad.status === 400 && !state.contacts['rita@example.com'], 'note: forged confirm link refused');
+    const noteConf = await fetch(`${A}/api/note/confirm`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ d: noteQ.get('d'), s: noteQ.get('s') }) });
+    const noteContact = state.contacts['rita@example.com'];
+    ok(noteConf.status === 200 && noteContact && noteContact.unsubscribed === false && noteContact.first_name === 'Rita' && noteContact.properties?.seasoned_source === 'home' && noteContact.properties?.seasoned_consent?.startsWith('note-v'), 'note: confirmed → contact saved with source + consent version');
+    const noteWelcome = state.emails.find((e) => e.to[0] === 'rita@example.com' && /on the list/.test(e.subject));
+    const noteOwner = state.emails.find((e) => e.to[0] === 'owner@example.com' && /Note sign-up confirmed/.test(e.subject));
+    ok(noteWelcome && noteWelcome.headers?.['List-Unsubscribe-Post'] && /Unsubscribe/.test(noteWelcome.html) && noteOwner, 'note: welcome with unsubscribe link + header, owner gets the consent record');
+    const noteUnsub = noteWelcome?.headers?.['List-Unsubscribe']?.match(/<(http[^>]+)>/)?.[1] ?? '';
+    const noteOneClick = await fetch(noteUnsub, { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: 'List-Unsubscribe=One-Click' });
+    ok(noteOneClick.status === 200 && state.contacts['rita@example.com']?.unsubscribed === true, 'note: one-click unsubscribe works');
+    const noteAgain = await fetch(`${A}/api/note/confirm`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ d: noteQ.get('d'), s: noteQ.get('s') }) });
+    ok(noteAgain.status === 200 && state.contacts['rita@example.com']?.unsubscribed === false, 'note: signing up again switches her back on');
     const home = await (await fetch(`${A}/`)).text();
     ok(home.includes('Not old. Seasoned.') && home.includes('Shop by vibe'), 'home page content');
     const prod = await (await fetch(`${A}/p/not-old-seasoned/`)).text();

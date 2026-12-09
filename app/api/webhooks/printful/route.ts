@@ -1,6 +1,6 @@
 import crypto from 'node:crypto';
 import { NextResponse } from 'next/server';
-import { brand, formatPrice, promise, siteUrl } from '@/lib/config';
+import { brand, community, formatPrice, promise, siteUrl } from '@/lib/config';
 import { emailLayout, escapeHtml, sendEmail } from '@/lib/server/email';
 import { env } from '@/lib/server/env';
 
@@ -72,7 +72,8 @@ function checkInEmail(first: string) {
     `<p>Your Seasoned shirt should have arrived a few days ago. Did it fit? Did it make anyone laugh?</p>
 <p>If the size is off, just reply to this email. We’ll send the right one for ${swap} and you keep this one. Nothing to send back.</p>
 <p>If anything else isn’t right, like the print or a package that never showed up, reply and we’ll fix it for free.</p>
-<p>And if you love it, we’d love to hear that too.</p>
+<p>And if you love it, we’d love to hear that too. Send a photo of you in it by replying to this email. We only ever share it if you say yes.</p>
+<p>One more thing: <strong>${escapeHtml(community.name)}</strong> is our free, private Facebook group for stories, opinions and recommendations from women who say what they think. No sales feed. <a href="${siteUrl}${community.path}?utm_source=email&utm_medium=transactional&utm_campaign=did_it_fit" style="color:#5B2A86;font-weight:bold">Pull up a chair</a></p>
 <p><a href="${siteUrl}/returns/" style="color:#5B2A86;font-weight:bold">Our promise</a></p>`,
   );
 }
