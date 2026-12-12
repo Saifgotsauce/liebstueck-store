@@ -8,7 +8,7 @@ import { IconShield } from './Icons';
 export function Photo({ name, alt, sizes, eager, className, phone }: { name: string; alt: string; sizes: string; eager?: boolean; className?: string; phone?: { name: string; w: number; h: number } }) {
   const set = (ext: string) => `/lifestyle/${name}-900.${ext} 900w, /lifestyle/${name}-1536.${ext} 1536w`;
   return (
-    <picture className="block">
+    <picture className="block min-w-0 max-w-full">
       {phone && <source media="(max-width: 767px)" type="image/webp" srcSet={`/lifestyle/${phone.name}-900.webp`} width={phone.w} height={phone.h} />}
       {phone && <source media="(max-width: 767px)" srcSet={`/lifestyle/${phone.name}-900.jpg`} width={phone.w} height={phone.h} />}
       <source type="image/webp" srcSet={set('webp')} sizes={sizes} />

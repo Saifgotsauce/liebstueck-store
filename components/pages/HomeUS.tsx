@@ -207,13 +207,13 @@ export default function HomeUS() {
           {VIBES.map((v) => {
             const lead = designsInVibe(v.key).find((d) => d.featured) ?? designsInVibe(v.key)[0];
             return (
-              <li key={v.key}>
+              <li key={v.key} className="min-w-0">
                 <Link href={shopPath(locale, v.key)} className="group flex h-full items-center gap-4 rounded-2xl bg-lilac p-3 pr-4 no-underline hover:bg-lilac-line">
-                  <div className="w-28 shrink-0 overflow-hidden rounded-xl bg-white sm:w-32">
+                  <div className="w-24 shrink-0 overflow-hidden rounded-xl bg-white sm:w-32">
                     <ShirtPreview design={lead.slug} garment="tee" colorKey={defaultColor(lead, 'tee', locale)} values={defaultValues(getTemplate(lead.slug))} label="" className="block aspect-square w-full" view="tile" />
                   </div>
-                  <div>
-                    <p className="font-display text-[1.5rem] font-black leading-tight text-violet">{v.name}</p>
+                  <div className="min-w-0">
+                    <p className="font-display text-[1.2rem] font-black leading-tight text-violet min-[360px]:text-[1.35rem] sm:text-[1.5rem]">{v.name}</p>
                     <p className="mt-1 text-ink-soft">{v.blurb}</p>
                     <p className="mt-1.5 text-[1rem] font-bold text-ink">{t.common.shirts(designsInVibe(v.key).length)}</p>
                   </div>
