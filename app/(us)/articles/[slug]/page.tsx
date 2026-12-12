@@ -20,7 +20,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     title: a.title,
     description: a.description,
     alternates: { canonical: articlePath(a.slug) },
-    openGraph: { type: 'article', title: a.title, description: a.description, publishedTime: ARTICLES_PUBLISHED },
+    openGraph: { type: 'article', siteName: brand.name, locale: 'en_US', title: a.title, description: a.description, publishedTime: ARTICLES_PUBLISHED, url: articlePath(a.slug), images: [{ url: '/og/not-old-seasoned.jpg', width: 1200, height: 630 }] },
+    twitter: { card: 'summary_large_image', title: a.title, description: a.description },
   };
 }
 
@@ -43,15 +44,27 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
     author: { '@type': 'Organization', name: brand.name },
     publisher: { '@type': 'Organization', name: brand.name, url: siteUrl },
     mainEntityOfPage: `${siteUrl}${articlePath(a.slug)}`,
+    image: `${siteUrl}/og/not-old-seasoned.jpg`,
+    inLanguage: 'en-US',
+  };
+  const crumbs = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: siteUrl },
+      { '@type': 'ListItem', position: 2, name: 'Articles', item: `${siteUrl}/articles` },
+      { '@type': 'ListItem', position: 3, name: a.title, item: `${siteUrl}${articlePath(a.slug)}` },
+    ],
   };
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(crumbs) }} />
       <article>
         <header className="bg-lilac">
           <div className="wrap py-9 lg:py-14">
             <p className="text-[1.05rem] font-bold text-violet">
-              <Link href="/articles/" className="underline">Articles</Link> · {a.kind === 'gift' ? 'Gift ideas' : 'From The Seasoned Table'}
+              <Link href="/articles" className="underline">Articles</Link> · {a.kind === 'gift' ? 'Gift ideas' : 'From The Seasoned Table'}
             </p>
             <h1 className="mt-3 max-w-3xl text-[2.5rem] leading-[1.05] sm:text-[3.4rem]">{a.title}</h1>
             <p className="mt-4 text-[1.05rem] text-ink-soft">
@@ -101,7 +114,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
             ))}
           </ul>
           <p className="mt-6">
-            <Link href="/articles/" className="font-bold text-violet underline">All articles</Link>
+            <Link href="/articles" className="font-bold text-violet underline">All articles</Link>
           </p>
         </section>
       )}

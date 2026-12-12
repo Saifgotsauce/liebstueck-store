@@ -14,7 +14,7 @@ export const revalidate = 300;
 export const metadata: Metadata = {
   title: 'Reviews from real customers',
   description: 'What women who bought a Seasoned shirt say about it. Every review is from a customer, unedited, good or bad.',
-  alternates: { canonical: '/reviews/' },
+  alternates: { canonical: '/reviews' },
 };
 
 export default async function ReviewsPage() {

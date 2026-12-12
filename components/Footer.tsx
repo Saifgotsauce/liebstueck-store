@@ -13,7 +13,7 @@ const HELP = {
   en: [
     { href: ROUTES.en.about, label: 'Our story' },
     { href: community.path, label: `${community.name} (free group)` },
-    { href: '/articles/', label: 'Articles' },
+    { href: '/articles', label: 'Articles' },
     { href: '/reviews/', label: 'Customer reviews' },
     { href: ROUTES.en.faq, label: 'Questions & answers' },
     { href: REFERRAL.path, label: `Give ${FRIEND}, get ${REWARD}` },

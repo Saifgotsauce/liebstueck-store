@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import type { Block } from '@/lib/articles';
+import { noSlash } from '@/lib/seo';
 
 /** **bold** and [text](/internal/path/) only. External links are not allowed in articles (check:articles). */
 function Inline({ text }: { text: string }) {
@@ -12,7 +13,7 @@ function Inline({ text }: { text: string }) {
         const l = p.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
         if (l) {
           return (
-            <Link key={i} href={l[2]} className="font-bold text-violet underline">
+            <Link key={i} href={noSlash(l[2])} className="font-bold text-violet underline">
               {l[1]}
             </Link>
           );

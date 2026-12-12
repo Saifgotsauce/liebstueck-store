@@ -103,4 +103,4 @@ export function allArticles(): Article[] {
 }
 
 export const getArticle = (slug: string) => allArticles().find((a) => a.slug === slug);
-export const articlePath = (slug: string) => `/articles/${slug}/`;
+export const articlePath = (slug: string) => `/articles/${slug}`;

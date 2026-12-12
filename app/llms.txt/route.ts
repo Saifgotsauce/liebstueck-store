@@ -3,13 +3,15 @@ import { teeFromCents } from '@/lib/catalog';
 import { designsFor, vibesFor } from '@/lib/designs';
 import { ROUTES, productPath, shopPath } from '@/lib/locale';
 import { REFERRAL } from '@/lib/referral';
+import { allArticles, articlePath } from '@/lib/articles';
+import { noSlash } from '@/lib/seo';
 
 // /llms.txt: a plain-text map of the shop for AI assistants (ChatGPT, Claude, Perplexity).
 // Built from the same catalogue as the site, so it never goes out of date.
 export const dynamic = 'force-static';
 
 export function GET() {
-  const u = (p: string) => `${siteUrl}${p}`;
+  const u = (p: string) => `${siteUrl}${noSlash(p)}`;
   const us = stores.en;
   const vibes = vibesFor('en');
   const designs = designsFor('en');
@@ -32,6 +34,10 @@ export function GET() {
     '',
     '## Shirts',
     ...designs.map((d) => `- [${d.title}](${u(productPath('en', d.slug))}): ${d.blurb}`),
+    '',
+    '## Articles',
+    `- [All articles](${u('/articles')})`,
+    ...allArticles().map((a) => `- [${a.title}](${u(articlePath(a.slug))}): ${a.description}`),
     '',
     '## Help',
     `- [Our story](${u(ROUTES.en.about)})`,

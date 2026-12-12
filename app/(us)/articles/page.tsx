@@ -7,7 +7,7 @@ import { ROUTES } from '@/lib/locale';
 export const metadata: Metadata = {
   title: 'Articles: gift ideas and good conversation',
   description: 'Gift ideas for the women who say what they think, and honest conversation pieces from The Seasoned Table. Written by the Seasoned team.',
-  alternates: { canonical: '/articles/' },
+  alternates: { canonical: '/articles' },
 };
 
 export default function ArticlesIndex() {
