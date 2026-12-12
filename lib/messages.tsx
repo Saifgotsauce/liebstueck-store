@@ -29,14 +29,14 @@ const en = {
   header: {
     deadline: (label: string, name: string, free: string): ReactNode => (
       <>
-        Order by <strong>{label}</strong> for {name} delivery. Free shipping over {free}.
+        Order by <strong>{label}</strong> to get it around {name}. Free shipping over {free}.
       </>
     ),
     offer: (free: string) => `Free US shipping over ${free}. Buy 2, save 10%.`,
     // Phones: one line, so the page itself starts higher
     deadlineShort: (label: string, name: string): ReactNode => (
       <>
-        Order by <strong>{label}</strong> for {name} delivery
+        Order by <strong>{label}</strong> to get it around {name}
       </>
     ),
     offerShort: (free: string) => `Free US shipping over ${free}`,
@@ -87,7 +87,7 @@ const en = {
     holidayTitle: 'The holiday shop',
     holidayText: (label: string, name: string): ReactNode => (
       <>
-        Order by <strong>{label}</strong> for {name} delivery. Matching family shirts welcome.
+        Order by <strong>{label}</strong> to get it around {name}. Matching family shirts welcome.
       </>
     ),
     seeHoliday: 'See all holiday shirts',
@@ -162,7 +162,7 @@ const en = {
         Order today, get it by <strong>{w}</strong>
       </>
     ),
-    holiday: (label: string, name: string) => `Order by ${label} for ${name} delivery`,
+    holiday: (label: string, name: string) => `Order by ${label} to get it around ${name}`,
     addedOne: 'In your cart. Good call.',
     addedSet: 'All 3 are in your cart. Excellent decision.',
     addMore: (n: number, p: number) => `Add ${n} more and save ${p}% on everything.`,

@@ -19,7 +19,7 @@ export default function Shipping() {
       <p>The free-shipping total is counted after bundle savings.</p>
       <h2>Holiday orders</h2>
       <p>
-        For {shop.holiday.name} delivery, order by {orderBy} with standard shipping. Carriers get busy in December, so earlier is safer.
+        To get it around {shop.holiday.name}, order by {orderBy} with standard shipping. Carriers get busy in December, so earlier is safer.
       </p>
       <h2>Tracking</h2>
       <p>As soon as your order ships we email you a tracking link. If it hasn’t arrived 5 business days after the carrier shows it as delivered, write to us and we’ll sort it out.</p>

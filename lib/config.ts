@@ -106,7 +106,7 @@ export const stores: Record<Locale, Store> = {
     fulfilmentRegion: 'US',
     maxQuantityPerItem: 10,
     maxItemsPerOrder: 20,
-    holiday: { name: 'Christmas', orderBy: '2026-12-11' },
+    holiday: { name: 'Christmas', orderBy: '2026-12-15' },
     sale: null,
     holidayPrice: { teeCents: 4499, from: 'January 2' },
   },
