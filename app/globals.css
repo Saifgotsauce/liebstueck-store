@@ -42,6 +42,8 @@
     font-size: 112.5%; /* 18px – generous for an older audience */
     -webkit-text-size-adjust: 100%;
   }
+  /* No sideways wiggle on phones: nothing may push the page wider than the screen. */
+  html, body { overflow-x: clip; }
   body { line-height: 1.55; }
   h1, h2, h3 { font-family: var(--font-display); font-weight: 900; line-height: 1.05; letter-spacing: -0.015em; color: var(--color-violet); }
   a { color: inherit; }
