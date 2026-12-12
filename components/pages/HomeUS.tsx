@@ -267,7 +267,7 @@ export default function HomeUS() {
               {[
                 { t: 'Send it straight to her.', d: 'Put her name and address as the shipping address at checkout. You get the confirmation and tracking emails.' },
                 { t: 'Not sure of her size?', d: 'Pick what she wears in everyday tees. Most women take their usual size, and every shirt has a size chart in inches.' },
-                ...(holiday ? [{ t: `Order by ${holiday.label} for ${holiday.name}.`, d: 'That’s our printer’s deadline for standard US shipping before the holidays.' }] : []),
+                ...(holiday ? [{ t: `Order by ${holiday.label} to get it around ${holiday.name}.`, d: 'That’s our printer’s deadline for standard US shipping before the holidays.' }] : []),
               ].map((x) => (
                 <li key={x.t} className="flex gap-3.5">
                   <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-red text-white">
