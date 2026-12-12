@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { colorLabel, defaultColor, GARMENTS, unitPriceCents } from '@/lib/catalog';
+import { colorLabel, defaultColor, GARMENTS, holidayLaterTeeCents, unitPriceCents } from '@/lib/catalog';
 import { formatPrice, stores } from '@/lib/config';
 import { designLocale, isPersonalized, type Design } from '@/lib/designs';
 import { defaultValues, getTemplate } from '@/lib/design/templates';
@@ -55,7 +55,7 @@ export default function ProductCard({ design, eager = false }: { design: Design;
           {!stores[locale].sale && stores[locale].holidayPrice && (
             <s className="ml-2">
               <span className="sr-only">Price after the holidays: </span>
-              {formatPrice(stores[locale].holidayPrice!.teeCents, locale)}
+              {formatPrice(holidayLaterTeeCents(locale, design.slug), locale)}
             </s>
           )}
         </p>
