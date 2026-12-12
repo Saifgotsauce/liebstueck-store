@@ -7,11 +7,12 @@ import { Photo } from '@/components/Trust';
 import { brand, community, communityOpen } from '@/lib/config';
 import { FOR_WHO, NOT_THIS, RITUALS, TABLE, TABLE_FAQ } from '@/lib/community';
 import { ROUTES } from '@/lib/locale';
+import { noSlash } from '@/lib/seo';
 
 export const metadata: Metadata = {
   title: `${TABLE} – a free group for women who say what they think`,
   description: `${TABLE} is ${brand.name}’s free, private Facebook group: honest questions, recommendations that actually work out and stories worth telling. No sales feed, no shirt required.`,
-  alternates: { canonical: community.path },
+  alternates: { canonical: noSlash(community.path) },
   openGraph: { title: `${TABLE}: the shirt is optional. The attitude isn’t.`, description: 'A free, private Facebook group for women who’d rather laugh than behave.', images: [{ url: '/lifestyle/patio-friends-1536.jpg', width: 1536, height: 1024 }] },
 };
 

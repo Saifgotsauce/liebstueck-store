@@ -61,8 +61,8 @@ subscribers as group members.
 
 | Event | Fires when | Useful params |
 | --- | --- | --- |
-| `CommunityModuleView` | a community invitation is at least half on screen | `placement` (home, product, thanks, about), `open` (1 = group link set) |
-| `CommunityCtaClick` | a link to the community page is tapped | `placement` (hero is counted on the landing page as `from=hero`; header, menu, home, product, thanks, about, table-hero, table-bottom), `open` |
+| `CommunityModuleView` | a community invitation is at least half on screen | `placement` (home, product, thanks, about, article), `open` (1 = group link set) |
+| `CommunityCtaClick` | a link to the community page is tapped | `placement` (hero is counted on the landing page as `from=hero`; header, menu, home, product, thanks, about, article, table-hero, table-bottom), `open` |
 | `CommunityLandingView` | `/the-seasoned-table/` opens | `from` (the `?from=` tag, the email's `utm_campaign`, or `direct`), `open` |
 | `FacebookGroupClick` | "Join The Seasoned Table on Facebook" is tapped | `placement` (table-hero, table-bottom) |
 | `NoteFormFocus`, `NoteSignupSubmitted`, `NoteSignupError` | note form touched / sent / failed | `placement` |

@@ -6,7 +6,7 @@ import { trackEvent } from '@/lib/analytics';
 import { communityOpen } from '@/lib/config';
 import { RITUALS, TABLE, tableHref } from '@/lib/community';
 
-type Placement = 'home' | 'product' | 'thanks' | 'about';
+type Placement = 'home' | 'product' | 'thanks' | 'about' | 'article';
 
 /** Fires CommunityModuleView once, when at least half the block has been on screen. */
 function useSeen(placement: string) {
@@ -103,6 +103,26 @@ export default function CommunityInvite({ placement, className = '' }: { placeme
         <Link href={tableHref('thanks')} className="btn btn-violet mt-5 w-full sm:w-auto" onClick={click}>
           {open ? `Join ${TABLE}` : `Get on the list`}
         </Link>
+      </section>
+    );
+  }
+
+  if (placement === 'article') {
+    // End of a Table article: one quiet block, never beside a buy button (there is none on article pages).
+    return (
+      <section ref={ref} className={className} aria-labelledby="table-article">
+        <div className="rounded-[1.75rem] bg-lilac p-6 sm:p-9">
+          <h2 id="table-article" className="text-[2rem] sm:text-[2.4rem]">
+            Got an answer? Bring it to the table.
+          </h2>
+          <p className="mt-3 max-w-2xl text-[1.12rem] leading-relaxed">
+            {TABLE} is our free, private Facebook group where this kind of question gets honest answers. No sales feed, and you never need to buy anything to join.
+            {open ? '' : ' It opens soon, and people on the list are invited first.'}
+          </p>
+          <Link href={tableHref('article')} className="btn btn-violet mt-6 w-full sm:w-auto" onClick={click}>
+            {open ? `Come to ${TABLE}` : 'Get on the list'}
+          </Link>
+        </div>
       </section>
     );
   }

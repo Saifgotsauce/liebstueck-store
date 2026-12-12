@@ -8,6 +8,7 @@ import { brand, stores, siteUrl } from '@/lib/config';
 import { designLocale, designsInVibe, getDesign, getVibe } from '@/lib/designs';
 import { productPath, type Locale } from '@/lib/locale';
 import { MESSAGES } from '@/lib/messages';
+import { noSlash } from '@/lib/seo';
 import Reviews from '@/components/Reviews';
 import CommunityInvite from '@/components/CommunityInvite';
 import { allReviews, summarize } from '@/lib/server/reviews';
@@ -26,7 +27,7 @@ export function productMetadata(slug: string, locale: Locale): Metadata {
   return {
     title: `${d.title} – ${v.searchTerm}`,
     description: MESSAGES[locale].meta.productDesc(d.blurb),
-    alternates: { canonical: productPath(locale, d.slug) },
+    alternates: { canonical: noSlash(productPath(locale, d.slug)) },
     // made by `npm run render:mockups`
     openGraph: { title: d.title, description: d.blurb, locale: locale === 'de' ? 'de_DE' : 'en_US', images: [{ url: `/og/${d.slug}.jpg`, width: 1200, height: 630 }] },
   };
@@ -78,7 +79,7 @@ export default async function ProductPage({ slug, locale }: { slug: string; loca
       priceCurrency: stores[locale].currency,
       price: (unitPriceCents('tee', undefined, locale, d.slug) / 100).toFixed(2),
       availability: 'https://schema.org/InStock',
-      url: `${siteUrl}${productPath(locale, d.slug)}`,
+      url: `${siteUrl}${noSlash(productPath(locale, d.slug))}`,
     },
     // only real reviews (posted on the site or data/reviews.json)
     ...(rating ? { aggregateRating: { '@type': 'AggregateRating', ratingValue: rating.average, reviewCount: rating.count } } : {}),
