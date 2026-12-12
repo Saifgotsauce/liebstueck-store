@@ -17,6 +17,7 @@
     "design:sheet": "tsx scripts/design-sheet.ts",
     "render:mockups": "tsx scripts/render-mockups.ts",
     "check:contrast": "tsx scripts/check-contrast.ts",
+    "check:articles": "tsx scripts/check-articles.ts",
     "images": "tsx scripts/optimize-images.ts"
   },
   "dependencies": {

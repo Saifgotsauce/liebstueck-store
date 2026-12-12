@@ -24,3 +24,5 @@ Those rules come from customer research on this exact audience and override gene
 - The Seasoned Table (free Facebook group) + the Seasoned note (email list): read `docs/community.md` first. Group link and
   cadence in `lib/config.ts` → `community`; copy in `lib/community.ts`. Never put a community invite beside Add to cart, in
   the cart/checkout, or in a pop-up.
+- Articles (gift/search pieces + Table conversation pieces): read `docs/articles.md` first. Files in `content/articles/*.md`, loader
+  `lib/articles.ts`, pages `app/(us)/articles/`. After editing any article run `npm run check:articles`.
