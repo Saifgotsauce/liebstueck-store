@@ -1,7 +1,7 @@
 // Garments (the blank shirts Printful prints on). The designs themselves live in
 // lib/designs.ts. After changing Printful products or colours, run the "Printful sync"
 // GitHub Action so the variant IDs in data/printful-variants.json match.
-import { TEE_PRICE_US } from './prices';
+import { PERSONALIZED_TEE_US, PERSONALIZED_TEE_US_LATER, TEE_PRICE_US } from './prices';
 import variantData from '@/data/printful-variants.json';
 import { stores } from './config';
 import type { Locale } from './locale';
@@ -247,4 +247,12 @@ export function printfileSize(garment: GarmentKey) {
 /** Printful placement name for the chest print ('front_large' on newer DTG products). */
 export function printPlacement(garment: GarmentKey) {
   return variants.garments[garment]?.placement ?? 'front';
+}
+
+/** The tee price "after the holidays" shown crossed out during the holiday sale (0 when there's no holiday price). */
+export function holidayLaterTeeCents(locale: Locale = 'en', design?: string, size?: string) {
+  const hp = stores[locale].holidayPrice;
+  if (!hp || stores[locale].sale) return 0;
+  const base = locale === 'en' && design && TEE_PRICE_US[design] === PERSONALIZED_TEE_US ? PERSONALIZED_TEE_US_LATER : hp.teeCents;
+  return base + (size ? sizeExtraCents('tee', size, locale) : 0);
 }

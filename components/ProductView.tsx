@@ -17,7 +17,7 @@ import { trackEvent } from '@/lib/analytics';
 import { OrderSteps, PaymentLogos, PromiseNote } from './Trust';
 import { SIZE_HELP } from '@/lib/promise';
 import { useConsent } from '@/lib/consent';
-import { GARMENTS, GARMENT_KEYS, colorLabel, defaultColor, garmentText, getColor, isAvailable, regularPriceCents, sizeExtraCents, unitPriceCents, type GarmentKey } from '@/lib/catalog';
+import { GARMENTS, GARMENT_KEYS, colorLabel, defaultColor, garmentText, getColor, isAvailable, holidayLaterTeeCents, regularPriceCents, sizeExtraCents, unitPriceCents, type GarmentKey } from '@/lib/catalog';
 import { legalDe } from '@/lib/config';
 import { useLocale } from '@/lib/i18n';
 import { ROUTES, productPath, shopPath, type Locale } from '@/lib/locale';
@@ -220,7 +220,7 @@ export default function ProductView({
   const check = useMemo(() => validateValues(template, values, locale), [template, values, locale]);
   const price = unitPriceCents(garment, size ?? undefined, locale, slug);
   const regular = regularPriceCents(garment, size ?? undefined, locale, slug);
-  const holidayLater = !store.sale && store.holidayPrice && garment === 'tee' ? store.holidayPrice.teeCents + (size ? sizeExtraCents('tee', size, locale) : 0) : 0;
+  const holidayLater = garment === 'tee' ? holidayLaterTeeCents(locale, slug, size ?? undefined) : 0;
   const bundleSizes = size ? [size, ...moreSizes.slice(0, qty - 1).map((s) => s ?? size)] : [];
   const bundleSub = size ? bundleSizes.reduce((sum, s) => sum + unitPriceCents(garment, s, locale, slug), 0) : price * qty;
   const total = bundleSub - Math.round((bundleSub * bundlePercent(qty, locale)) / 100);

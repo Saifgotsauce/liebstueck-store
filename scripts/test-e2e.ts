@@ -416,7 +416,7 @@ async function main() {
     const coJson = await co.json();
     ok(co.status === 200 && String(coJson.url).includes('cs_test_s1'), 'checkout returns Stripe URL');
     const p = state.sessions[0];
-    ok(p.get('line_items[0][price_data][unit_amount]') === '3495' && p.get('line_items[0][price_data][currency]') === 'usd', 'tee $34.95 from catalog');
+    ok(p.get('line_items[0][price_data][unit_amount]') === '3795' && p.get('line_items[0][price_data][currency]') === 'usd', 'personalised tee $37.95 from catalog');
     ok(p.get('line_items[1][price_data][unit_amount]') === '4995', 'hoodie $49.95 from catalog');
     ok(p.get('discounts[0][coupon]') === 'BUNDLE10' && state.coupons.BUNDLE10 === 10, '2 items → 10% bundle coupon (created on first use)');
     ok(p.get('shipping_options[0][shipping_rate_data][fixed_amount][amount]') === '0', 'free shipping over $50 after savings');
@@ -454,9 +454,9 @@ async function main() {
     };
     ok(order && order.external_id.length === 32, 'Printful order created with 32-char external ID');
     ok(order?.recipient.city === 'Columbus' && order.recipient.country_code === 'US' && order.recipient.state_code === 'OH', 'US recipient address passed through');
-    ok(order?.items[0].variant_id === navyL.id && order.items[0].retail_price === '31.45', `tee: right variant + price paid after 10% (${order?.items[0].retail_price})`);
+    ok(order?.items[0].variant_id === navyL.id && order.items[0].retail_price === '34.15', `tee: right variant + price paid after 10% (${order?.items[0].retail_price})`);
     ok(order?.items[1].variant_id === synced.garments.hoodie.variants.forest.XL.id, 'hoodie: right variant');
-    ok(order?.retail_costs.currency === 'USD' && order.retail_costs.discount === '8.49' && order.retail_costs.total === '76.41', `retail costs in USD with discount (${JSON.stringify(order?.retail_costs)})`);
+    ok(order?.retail_costs.currency === 'USD' && order.retail_costs.discount === '8.79' && order.retail_costs.total === '79.11', `retail costs in USD with discount (${JSON.stringify(order?.retail_costs)})`);
 
     console.log('\n5) Print files');
     ok(order.items[0].files[0].type === 'front_large' && order.items[1].files[0].type === 'front', "order uses each garment's placement");
